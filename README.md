@@ -40,7 +40,7 @@ MongoDB (Persistent Volume / PVC)
 
 1. Clone the repository:
    ```bash
-   git clone [https://github.com/Anmol280/opspulse.git](https://github.com/Anmol280/opspulse.git)
+   git clone https://github.com/Anmol280/opspulse.git
    cd opspulse
    ```
 2. Install dependencies for local development (if running outside Docker):
