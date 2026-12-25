@@ -1,4 +1,4 @@
-ï»¿# OpsPulse
+# OpsPulse
 
 Incident-management and service-monitoring dashboard built with the **MERN stack** (MongoDB, Express.js, React.js, Node.js), containerized with Docker Compose, validated with GitHub Actions CI, and paired with Kubernetes/Minikube manifests.
 
@@ -6,10 +6,13 @@ Incident-management and service-monitoring dashboard built with the **MERN stack
 
 OpsPulse helps engineering teams track service health, create and triage incidents, update incident statuses, and append timeline notes from a single full-stack interface.
 
-## Features and Functionality
+## Features and Functionality
+
+![OpsPulse Dashboard](docs/docs-dashboard.png)
+
 
 - Service catalog management (`GET /api/services`, `POST /api/services`) tracking environment, version, status, latency, and uptime.
-- Incident lifecycle workflows (`GET /api/incidents`, `POST /api/incidents`, `PATCH /api/incidents/:id`) with severity (`P1`â€“`P3`) and status (`open`, `investigating`, `resolved`) filters.
+- Incident lifecycle workflows (`GET /api/incidents`, `POST /api/incidents`, `PATCH /api/incidents/:id`) with severity (`P1`–`P3`) and status (`open`, `investigating`, `resolved`) filters.
 - Incident timeline updates (`POST /api/incidents/:id/timeline`) for operational notes.
 - Health check endpoint (`/api/health`) and multi-service local orchestration.
 
@@ -21,15 +24,18 @@ OpsPulse helps engineering teams track service health, create and triage inciden
 - **Containerization & Orchestration:** Docker, Docker Compose, Kubernetes (Minikube manifests)
 - **CI/CD & Tooling:** GitHub Actions, VS Code, CodeZero AI IDE (`frigga.code0`) with GitHub Copilot CLI
 
-## Application Architecture
+## Application Architecture
+
+![OpsPulse Dashboard](docs/docs-dashboard.png)
+
 
 ```text
 Browser (React + Vite)
-   â”‚  REST API (VITE_API_URL / /api)
-   â–¼
+   ¦  REST API (VITE_API_URL / /api)
+   ?
 Express API (Node.js + Mongoose)
-   â”‚  MONGO_URI
-   â–¼
+   ¦  MONGO_URI
+   ?
 MongoDB (Persistent Volume / PVC)
 ```
 
@@ -50,7 +56,10 @@ MongoDB (Persistent Volume / PVC)
    ```
 3. Configure environment variables (`MONGO_URI`, `PORT`, `CLIENT_ORIGIN`, `VITE_API_URL`) as needed for your environment.
 
-## Instructions to Run the Application
+## Instructions to Run the Application
+
+![GitHub Actions CI Passed](docs/docs-ci-passed.png)
+
 
 - **Docker Compose (recommended local run):**
   ```bash
@@ -70,7 +79,7 @@ Add screenshots under `docs/` and embed them before final submission:
 
 ## AI Development Experience (CodeZero)
 
-Used **CodeZero AI IDE (`frigga.code0`)** inside VS Codeâ€”backed by GitHub Copilot CLIâ€”after resolving initial PATH/environment detection so the extension could index and audit the repository. Rather than blindly accepting edits, I used CodeZero for targeted architecture, security, and reliability reviews, then cross-checked its findings against the actual route handlers, Compose/K8s YAML files, and frontend fetch logic.
+Used **CodeZero AI IDE (`frigga.code0`)** inside VS Code—backed by GitHub Copilot CLI—after resolving initial PATH/environment detection so the extension could index and audit the repository. Rather than blindly accepting edits, I used CodeZero for targeted architecture, security, and reliability reviews, then cross-checked its findings against the actual route handlers, Compose/K8s YAML files, and frontend fetch logic.
 
 ## CodeZero Tasks Documented
 
@@ -89,12 +98,15 @@ Used **CodeZero AI IDE (`frigga.code0`)** inside VS Codeâ€”backed by GitHub Copi
    - *Independent verification:* Compared container ports, `MONGO_URI`, and probe paths across all three manifests.
    - *Outcome:* Confirmed Minikube manifest structure and listed probe/resource/ingress hardening steps.
 
-4. **Frontendâ€“Backend Data Flow & Edge-Case Trace (`client/src/App.jsx`)**
+4. **Frontend–Backend Data Flow & Edge-Case Trace (`client/src/App.jsx`)**
    - *How CodeZero helped:* Traced `loadData()` and mutations, highlighting missing initial/mutation loading guards, unhandled rejection risks on network/parse failures, stale selection IDs after refreshes, overlapping refresh races, and `Number(svcLatency) || 0` coercion.
    - *Independent verification:* Inspected `client/src/App.jsx` and `client/.env` for API base-URL and CORS behavior across local Vite and container runs.
    - *Outcome:* Identified a shared `apiFetch` helper, loading/error state guards, and `/api` reverse-proxy routing as the cleanest next refactor.
 
-## Testing and Known Limitations
+## Testing and Known Limitations
+
+![GitHub Actions CI Passed](docs/docs-ci-passed.png)
+
 
 - **Verified:** CI workflow structure and static/codebase audits across Compose, Express routes, K8s manifests, and React data fetching.
 - **Known limitations:** No automated unit/integration test suite yet; `/api/health` does not gate on live DB state; `CLIENT_ORIGIN` and `VITE_API_URL` need environment-specific values for HTTPS/remote deployments; no TLS or ingress controller configured in `k8s/`.
