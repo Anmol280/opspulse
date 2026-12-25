@@ -1,12 +1,41 @@
-services:
+﻿services:
   mongo:
     image: mongo:7
     container_name: opspulse-mongo
-    restart: unless-stopped
     ports:
       - "27017:27017"
     volumes:
       - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: ./server
+    container_name: opspulse-api
+    environment:
+      PORT: 5000
+      MONGO_URI: mongodb://mongo:27017/opspulse
+      CLIENT_ORIGIN: http://localhost:5173
+    ports:
+      - "5000:5000"
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+  client:
+    build:
+      context: ./client
+      args:
+        VITE_API_URL: http://localhost:5000
+    container_name: opspulse-client
+    ports:
+      - "5173:80"
+    depends_on:
+      - api
 
 volumes:
   mongo_data:
